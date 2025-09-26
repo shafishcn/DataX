@@ -77,6 +77,8 @@
         <module>tdenginereader</module>
         <module>gdbreader</module>
         <module>tsdbreader</module>
+        <module>tdengine20reader</module>
+        <module>tdengine30reader</module>
         <module>opentsdbreader</module>
         <module>loghubreader</module>
         <module>datahubreader</module>
@@ -118,6 +120,8 @@
         <module>tdenginewriter</module>
         <module>ocswriter</module>
         <module>tsdbwriter</module>
+        <module>tdengine20writer</module>
+        <module>tdengine30writer</module>
         <module>gdbwriter</module>
         <module>oscarwriter</module>
         <module>loghubwriter</module>

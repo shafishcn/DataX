@@ -1,0 +1,87 @@
+{
+  "job": {
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "gzhxyd",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.1.153:3306/yuncheng_iot_prod?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true"
+                ],
+                "querySql": [
+                  "select concat('dev_elec_run_history_', mac) as tbname, create_time as ts, bus_addr, line_type, on_state, parent_mac, parent_e_id, alarm, validity, enable_net_ctrl, power, g_leak, g_cur, g_temp, g_vol, g_wp, g_pf, a_cur, a_temp, a_vol, a_wp, a_pf, b_cur, b_temp, b_vol, b_wp, b_pf, c_cur, c_temp, c_vol, c_wp, c_pf, n_cur, n_temp, alarm_a, alarm_b, alarm_c, mac from dev_elec_run_history WHERE create_time IS NOT NULL;"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "tdengine30writer",
+          "parameter": {
+            "username": "root",
+            "password": "taosdata",
+            "column": [
+              "tbname",
+              "ts",
+              "bus_addr",
+              "line_type",
+              "on_state",
+              "parent_mac",
+              "parent_e_id",
+              "alarm",
+              "validity",
+              "enable_net_ctrl",
+              "power",
+              "g_leak",
+              "g_cur",
+              "g_temp",
+              "g_vol",
+              "g_wp",
+              "g_pf",
+              "a_cur",
+              "a_temp",
+              "a_vol",
+              "a_wp",
+              "a_pf",
+              "b_cur",
+              "b_temp",
+              "b_vol",
+              "b_wp",
+              "b_pf",
+              "c_cur",
+              "c_temp",
+              "c_vol",
+              "c_wp",
+              "c_pf",
+              "n_cur",
+              "n_temp",
+              "alarm_a",
+              "alarm_b",
+              "alarm_c",
+              "mac"
+            ],
+            "connection": [
+              {
+                "table": [
+                  "dev_elec_run_history"
+                ],
+                "jdbcUrl": "jdbc:TAOS://192.168.1.121:6030/yuncheng_iot"
+              }
+            ],
+            "batchSize": 1000,
+            "ignoreTagsUnmatched": true
+          }
+        }
+      }
+    ],
+    "setting": {
+      "speed": {
+        "channel": 1
+      }
+    }
+  }
+}
