@@ -12,6 +12,8 @@
     <groupId>com.alibaba.datax.tdengine30writer</groupId>
     <artifactId>tdengine30writer</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <name>tdengine30writer</name>
+    <packaging>jar</packaging>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>

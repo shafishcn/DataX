@@ -19,7 +19,7 @@ public class Mysql2TDengineTest3 {
 
     @Test
     public void test2() throws Throwable {
-        String[] params = {"-mode", "standalone", "-jobid", "-1", "-job", "src/test/resources/mysql2tdengine.json"};
+        String[] params = {"-mode", "standalone", "-jobid", "-1", "-job", "src/test/resources/mysql2tdengine_echo.json"};
         System.setProperty("datax.home", "../target/datax/datax");
         Engine.entry(params);
     }

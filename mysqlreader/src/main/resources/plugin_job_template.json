@@ -1,15 +1,17 @@
 {
     "name": "mysqlreader",
     "parameter": {
-        "username": "",
-        "password": "",
-        "column": [],
+        "username": "",  // 用户名
+        "password": "",  // 密码
+        "column": [],  // * 表示所有列
         "connection": [
             {
-            "jdbcUrl": [],
-            "table": []
+            "jdbcUrl": [], // 支持多个连接地址
+            "table": [],  // 支持多个表
+            "querySql": []  // 可选，自定义sql，优先级最高，此时会忽略table、column、where中配置的内容，只用querySql中的配置
             }
         ],
-        "where": ""
+        "where": "",  // 可选，筛选条件
+        "splitPK": ""  // 可选，数据分片字段（主键），整形
     }
 }
